@@ -1,0 +1,56 @@
+/* Aurora Skimmer — page chrome. The game itself is one canvas; CSS only
+   frames it, keeps it crisp at any window size and adds a soft vignette so
+   the golden-hour sky feels like a photograph rather than a rectangle. */
+
+:root {
+  color-scheme: dark;
+  --ink: #0b1626;
+  --glow: #67e8f9;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: radial-gradient(120% 120% at 50% 20%, #16283f 0%, #081120 55%, #040a16 100%);
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+#sky {
+  display: block;
+  width: min(100vw, calc(100vh * 1.6));
+  height: min(100vh, calc(100vw / 1.6));
+  background: #87b5d9;
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(103, 232, 249, 0.18);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(115% 90% at 50% 46%, transparent 62%, rgba(3, 8, 18, 0.42) 100%);
+}
+
+.noscript {
+  position: fixed;
+  inset: auto 1rem 1rem 1rem;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  background: rgba(8, 17, 32, 0.92);
+  color: #e2f3ff;
+  text-align: center;
+}
